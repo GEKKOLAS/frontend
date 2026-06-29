@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Mission Control — avionics-inspired dark theme.
+       Deep slate base, signal-cyan for live/active, amber for caution. */
+    --background: 222 33% 6%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 28% 9%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 30% 8%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 187 92% 53%;          /* signal cyan */
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 217 24% 16%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 217 24% 14%;
+    --muted-foreground: 215 16% 56%;
+
+    --accent: 217 24% 18%;
+    --accent-foreground: 210 20% 92%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 210 20% 98%;
+
+    --signal: 187 92% 53%;           /* cyan — alive/telemetry */
+    --signal-foreground: 222 47% 8%;
+
+    --caution: 36 96% 56%;           /* amber — alerts */
+    --caution-foreground: 222 47% 8%;
+
+    --border: 217 22% 18%;
+    --input: 217 22% 18%;
+    --ring: 187 92% 53%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  /* Subtle grid texture — like a tactical display backdrop. */
+  .tactical-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.4) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  /* Data readouts get the mono treatment + tight tracking. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+}
+
+/* MapLibre overrides to fit the dark theme */
+.maplibregl-map {
+  font-family: var(--font-jetbrains), monospace;
+}
+.maplibregl-ctrl-attrib {
+  background: hsl(var(--card) / 0.7) !important;
+  color: hsl(var(--muted-foreground)) !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: hsl(var(--muted-foreground)) !important;
+}
